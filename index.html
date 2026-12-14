@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>openLCA Decarbonisation Studio — Interactive Process Mix &amp; Match</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .process-card {
+      transition: all 0.16s ease;
+    }
+    .process-card:hover {
+      transform: translateY(-1px);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .tab-btn[aria-selected="false"] {
+      background-color: #ffffff;
+      color: #475569;
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="leaf" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">openLCA Decarbonisation Studio</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Teaching Sandbox
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">Mix &amp; match pre-built unit processes to explore GWP100 decarbonisation pathways</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="case-study-select" class="sr-only">Case Study</label>
+        <select id="case-study-select" class="text-sm font-medium bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="aluminium">Case 1: Aluminium Component (1,000 kg)</option>
+          <option value="beverage">Case 2: Beverage Cold-Chain (10,000 L)</option>
+        </select>
+
+        <button id="btn-reset-bau" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          Reset BAU
+        </button>
+
+        <button id="btn-set-baseline" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">
+          <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+          Set as Baseline
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Functional Unit & KPI Bar -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+          <span>Current System GWP100</span>
+          <i data-lucide="gauge" class="w-4 h-4 text-slate-400"></i>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-current-total" class="text-2xl font-bold text-slate-900">—</span>
+          <span class="text-xs font-medium text-slate-500">kg CO₂e</span>
+        </div>
+        <p id="kpi-fu-label" class="text-xs text-slate-500 mt-1 truncate">per 1,000 kg extruded aluminium</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+          <span>vs. Baseline Scenario</span>
+          <i data-lucide="trending-down" class="w-4 h-4 text-emerald-500"></i>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-reduction-pct" class="text-2xl font-bold text-emerald-600">0%</span>
+          <span id="kpi-delta-kg" class="text-xs font-medium text-slate-500">0 kg CO₂e</span>
+        </div>
+        <p id="kpi-baseline-ref" class="text-xs text-slate-500 mt-1">Baseline: — kg CO₂e</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+          <span>Primary Hotspot Stage</span>
+          <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+        </div>
+        <div id="kpi-hotspot-name" class="text-base font-bold text-slate-900 truncate mt-0.5">—</div>
+        <p id="kpi-hotspot-share" class="text-xs text-slate-500 mt-1.5">—% of gross emissions</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+          <span>Target Goal (<span id="target-pct-label">60</span>% cut)</span>
+          <span id="kpi-goal-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">In Progress</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-2.5 mt-2 overflow-hidden">
+          <div id="kpi-goal-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between mt-2 gap-2">
+          <label for="target-slider" class="text-[11px] text-slate-500 whitespace-nowrap">Goal:</label>
+          <input id="target-slider" type="range" min="10" max="95" step="5" value="60" class="w-full accent-emerald-600 cursor-pointer" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs & Scaling Control -->
+    <section class="flex flex-wrap items-center justify-between gap-3 bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="builder" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          Mix &amp; Match Builder
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="graph" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i data-lucide="git-fork" class="w-4 h-4"></i>
+          Product System Graph
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="scenarios" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          Saved Pathways (<span id="saved-count-badge">0</span>)
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="instructor" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i data-lucide="wrench" class="w-4 h-4"></i>
+          Instructor &amp; JSON-LD
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5 px-2">
+        <label for="scale-slider" class="text-xs font-medium text-slate-600 whitespace-nowrap">
+          FU Scale: <span id="scale-val-label" class="font-bold text-slate-900">1.0×</span>
+        </label>
+        <input id="scale-slider" type="range" min="0.5" max="5" step="0.5" value="1" class="w-24 sm:w-32 accent-slate-800 cursor-pointer" />
+      </div>
+    </section>
+
+    <!-- TAB 1: MIX & MATCH BUILDER -->
+    <section id="panel-builder" class="space-y-5">
+      <!-- Chart + Snapshot Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Life-Cycle Stage Contribution (GWP100)</h2>
+              <p class="text-xs text-slate-500">Compare your active process mix against the Baseline to spot where decarbonisation matters most.</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-300"></span>Baseline</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>Current Mix</span>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="stage-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 mb-1">Save Decarbonisation Pathway</h2>
+            <p class="text-xs text-slate-500 mb-3">Snapshot your current mix to compare multiple student strategies side-by-side.</p>
+            <div class="space-y-2.5">
+              <div>
+                <label for="scenario-name-input" class="block text-xs font-medium text-slate-700 mb-1">Pathway Name</label>
+                <input id="scenario-name-input" type="text" placeholder="e.g., Recycled Al + Solar PPA" class="w-full text-sm px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <button id="btn-save-scenario" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shadow-sm">
+                <i data-lucide="bookmark-plus" class="w-4 h-4"></i>
+                Save Current Pathway
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-700">Selected Unit Processes</span>
+              <span class="text-slate-500">LCIA: TRACI 2.1 (GWP)</span>
+            </div>
+            <div id="active-summary-list" class="space-y-1 text-xs text-slate-600"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process Selector Grid -->
+      <div id="stages-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: PRODUCT SYSTEM GRAPH -->
+    <section id="panel-graph" class="hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">openLCA Product System Model Graph</h2>
+            <p class="text-xs text-slate-500">Visualizes how upstream unit processes and reference flows connect to the Functional Unit. Notice how the Heat Pump couples to your selected Electricity process.</p>
+          </div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">System Boundary: Cradle-to-Grave</span>
+        </div>
+
+        <div id="system-graph-container" class="overflow-x-auto pb-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SAVED PATHWAYS -->
+    <section id="panel-scenarios" class="hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Saved Decarbonisation Pathways Comparison</h2>
+            <p class="text-xs text-slate-500">Compare total GWP100 across your saved strategies.</p>
+          </div>
+          <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            Download CSV Report
+          </button>
+        </div>
+        <div class="relative h-72">
+          <canvas id="scenarios-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th class="py-3 px-4 font-semibold">Pathway Name</th>
+                <th class="py-3 px-4 font-semibold">Total GWP100</th>
+                <th class="py-3 px-4 font-semibold">vs. Baseline</th>
+                <th class="py-3 px-4 font-semibold">Key Process Choices</th>
+                <th class="py-3 px-4 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="scenarios-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INSTRUCTOR & JSON-LD -->
+    <section id="panel-instructor" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Add Custom Unit Process -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Add Custom Unit Process (Instructor Tool)</h2>
+            <p class="text-xs text-slate-500">Add a local or industry-specific process for your students to test in the Mix &amp; Match Builder.</p>
+          </div>
+
+          <form id="custom-process-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="cp-stage" class="block text-xs font-medium text-slate-700 mb-1">Life-Cycle Stage</label>
+                <select id="cp-stage" class="w-full text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+              </div>
+              <div>
+                <label for="cp-ef" class="block text-xs font-medium text-slate-700 mb-1">Emission Factor (kg CO₂e / unit)</label>
+                <input id="cp-ef" type="number" step="0.001" required placeholder="e.g., 0.15" class="w-full text-sm px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+            <div>
+              <label for="cp-name" class="block text-xs font-medium text-slate-700 mb-1">Process Name</label>
+              <input id="cp-name" type="text" required placeholder="e.g., Brisbane Rooftop Solar PPA" class="w-full text-sm px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="cp-source" class="block text-xs font-medium text-slate-700 mb-1">Data Source / Reference</label>
+                <input id="cp-source" type="text" placeholder="e.g., NGA 2026 / Custom" class="w-full text-sm px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="cp-note" class="block text-xs font-medium text-slate-700 mb-1">Teaching Note</label>
+                <input id="cp-note" type="text" placeholder="e.g., Behind-the-meter PV" class="w-full text-sm px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+            <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              Add Process to Library
+            </button>
+          </form>
+        </div>
+
+        <!-- openLCA JSON-LD Export & Import -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h2 class="text-sm font-bold text-slate-900">openLCA JSON-LD Export &amp; Class Presets</h2>
+            <p class="text-xs text-slate-500">Export the active Product System and selected Unit Processes in openLCA JSON-LD schema format, or import a JSON process pack.</p>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button id="btn-download-jsonld" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium transition">
+                <i data-lucide="file-json" class="w-4 h-4"></i>
+                Download openLCA JSON-LD
+              </button>
+              <button id="btn-copy-jsonld" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                Copy JSON-LD
+              </button>
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer">
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                Import JSON
+                <input id="import-json-input" type="file" accept=".json" class="hidden" />
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-medium transition cursor-pointer">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                Import NREL / TRACI CSV
+                <input id="import-csv-input" type="file" accept=".csv" class="hidden" />
+              </label>
+              <button id="btn-csv-template" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                CSV Template
+              </button>
+              <button id="btn-export-classpack" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition">
+                <i data-lucide="package-check" class="w-4 h-4"></i>
+                Download class-pack.json
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-slate-100 rounded-lg p-3 font-mono text-[11px] overflow-x-auto max-h-56">
+            <pre id="jsonld-preview" class="whitespace-pre-wrap break-words"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // GROUNDED TEACHING DATASETS (NGA 2026, IAI, European Aluminium, GLEC)
+    // =========================================================================
+    const CASE_STUDIES = {
+      aluminium: {
+        id: 'aluminium',
+        name: 'Aluminium Component Manufacturing',
+        functionalUnit: '1,000 kg extruded aluminium product',
+        bauDefaults: {
+          material: 'al-global',
+          electricity: 'elec-qld',
+          heat: 'heat-gas',
+          freight: 'freight-road',
+          eol: 'eol-landfill'
+        },
+        stages: [
+          {
+            id: 'material',
+            title: '1. Raw Material Supply',
+            referenceFlow: 'Aluminium billet input',
+            quantity: 1000,
+            unit: 'kg',
+            icon: 'package',
+            processes: [
+              {
+                id: 'al-coal',
+                uuid: 'proc-al-coal-001',
+                name: 'Primary Aluminium — Coal Smelter',
+                ef: 20.0,
+                source: 'IAI / Capral (Coal grid)',
+                tag: 'High Carbon',
+                tagColor: 'rose',
+                note: 'Electrolysis powered by coal-heavy electricity.'
+              },
+              {
+                id: 'al-global',
+                uuid: 'proc-al-global-002',
+                name: 'Primary Aluminium — Global Avg (IAI)',
+                ef: 14.8,
+                source: 'IAI 2023 Global Avg',
+                tag: 'BAU',
+                tagColor: 'amber',
+                note: 'Cradle-to-gate global average (~11.2 kg CO₂e from electrolysis).'
+              },
+              {
+                id: 'al-hydro',
+                uuid: 'proc-al-hydro-003',
+                name: 'Primary Aluminium — Hydro / Renewable',
+                ef: 6.6,
+                source: 'European Aluminium 2024',
+                tag: 'Low-C Primary',
+                tagColor: 'sky',
+                note: 'Smelting powered by hydroelectricity.'
+              },
+              {
+                id: 'al-recycled',
+                uuid: 'proc-al-recycled-004',
+                name: 'Secondary / Recycled Aluminium (Remelt)',
+                ef: 0.41,
+                source: 'European Aluminium 2024',
+                tag: 'Circular',
+                tagColor: 'emerald',
+                note: 'Remelting scrap uses ~95% less energy than primary smelting.'
+              }
+            ]
+          },
+          {
+            id: 'electricity',
+            title: '2. Manufacturing Electricity',
+            referenceFlow: 'Electricity, medium voltage',
+            quantity: 1200,
+            unit: 'kWh',
+            icon: 'zap',
+            processes: [
+              {
+                id: 'elec-vic',
+                uuid: 'proc-elec-vic-001',
+                name: 'Grid Electricity — Victoria (NGA 2026)',
+                ef: 0.85,
+                source: 'DCCEEW NGA 2026 (0.74 S2 + 0.11 S3)',
+                tag: 'Brown Coal Grid',
+                tagColor: 'rose',
+                note: 'Includes Scope 2 generation + Scope 3 T&D losses.'
+              },
+              {
+                id: 'elec-qld',
+                uuid: 'proc-elec-qld-002',
+                name: 'Grid Electricity — Queensland (NGA 2026)',
+                ef: 0.76,
+                source: 'DCCEEW NGA 2026 (0.65 S2 + 0.11 S3)',
+                tag: 'BAU (QLD)',
+                tagColor: 'amber',
+                note: 'Location-based Queensland grid factor.'
+              },
+              {
+                id: 'elec-nsw',
+                uuid: 'proc-elec-nsw-003',
+                name: 'Grid Electricity — NSW & ACT (NGA 2026)',
+                ef: 0.67,
+                source: 'DCCEEW NGA 2026 (0.60 S2 + 0.07 S3)',
+                tag: 'Mixed Grid',
+                tagColor: 'slate',
+                note: 'Location-based NSW/ACT grid factor.'
+              },
+              {
+                id: 'elec-tas',
+                uuid: 'proc-elec-tas-004',
+                name: 'Grid Electricity — Tasmania / SA (NGA 2026)',
+                ef: 0.24,
+                source: 'DCCEEW NGA 2026 (0.21 S2 + 0.03 S3)',
+                tag: 'High Renewables',
+                tagColor: 'sky',
+                note: 'Hydro (TAS) or high wind/solar (SA) grid.'
+              },
+              {
+                id: 'elec-solar',
+                uuid: 'proc-elec-solar-005',
+                name: 'Onsite Solar PV + GreenPower PPA',
+                ef: 0.03,
+                source: 'Lifecycle PV Embodied Benchmark',
+                tag: '100% Renewable',
+                tagColor: 'emerald',
+                note: 'Near-zero operational emissions; minor embodied PV footprint.'
+              }
+            ]
+          },
+          {
+            id: 'heat',
+            title: '3. Process Heat & Pre-Heating',
+            referenceFlow: 'Thermal energy at furnace/oven',
+            quantity: 15,
+            unit: 'GJ',
+            icon: 'flame',
+            processes: [
+              {
+                id: 'heat-gas',
+                uuid: 'proc-heat-gas-001',
+                name: 'Natural Gas Boiler (NGA 2026)',
+                ef: 60.33,
+                source: 'DCCEEW NGA 2026 (51.53 S1 + 8.80 S3)',
+                tag: 'BAU Fossil',
+                tagColor: 'amber',
+                note: 'Direct combustion + QLD upstream pipeline extraction.'
+              },
+              {
+                id: 'heat-hp',
+                uuid: 'proc-heat-hp-002',
+                name: 'Industrial Heat Pump (COP 3.2, Coupled)',
+                ef: null,
+                coupledToElectricity: true,
+                cop: 3.2,
+                source: 'Coupled to Stage 2 Electricity',
+                tag: 'Electrified',
+                tagColor: 'sky',
+                note: '15 GJ ÷ 3.2 COP = 1,302 kWh_el × your selected Electricity EF!'
+              },
+              {
+                id: 'heat-biomethane',
+                uuid: 'proc-heat-bio-003',
+                name: 'Biomethane Boiler (NGA 2026)',
+                ef: 4.13,
+                source: 'DCCEEW NGA 2026 (0.13 S1 + 4.00 up)',
+                tag: 'Bio-Fuel',
+                tagColor: 'emerald',
+                note: 'Biogenic CO₂ is neutral; minor CH₄/N₂O & upgrading.'
+              },
+              {
+                id: 'heat-h2',
+                uuid: 'proc-heat-h2-004',
+                name: 'Green Hydrogen Burner (NGA 2026)',
+                ef: 8.05,
+                source: 'DCCEEW NGA 2026 (0.05 S1 + 8.00 up)',
+                tag: 'Green H₂',
+                tagColor: 'emerald',
+                note: 'Zero direct CO₂; includes electrolyser/compression losses.'
+              }
+            ]
+          },
+          {
+            id: 'freight',
+            title: '4. Inbound & Outbound Freight',
+            referenceFlow: 'Freight transport (1 t × 1,000 km)',
+            quantity: 1000,
+            unit: 't·km',
+            icon: 'truck',
+            processes: [
+              {
+                id: 'freight-air',
+                uuid: 'proc-freight-air-001',
+                name: 'Air Freight (Urgent Cargo)',
+                ef: 0.936,
+                source: 'GLEC Framework',
+                tag: 'Extreme Carbon',
+                tagColor: 'rose',
+                note: '~180× higher per t·km than bulk sea shipping.'
+              },
+              {
+                id: 'freight-road',
+                uuid: 'proc-freight-road-002',
+                name: 'Heavy Road Truck (Diesel)',
+                ef: 0.100,
+                source: 'GLEC Framework',
+                tag: 'BAU',
+                tagColor: 'amber',
+                note: 'Standard articulated diesel freight.'
+              },
+              {
+                id: 'freight-rail',
+                uuid: 'proc-freight-rail-003',
+                name: 'Rail Freight (Line-Haul)',
+                ef: 0.0184,
+                source: 'GLEC Framework',
+                tag: 'Modal Shift',
+                tagColor: 'sky',
+                note: '~82% lower emissions than road trucking.'
+              },
+              {
+                id: 'freight-sea',
+                uuid: 'proc-freight-sea-004',
+                name: 'Coastal / Bulk Sea Freight',
+                ef: 0.0052,
+                source: 'GLEC Framework',
+                tag: 'Lowest Freight',
+                tagColor: 'emerald',
+                note: 'Lowest g CO₂e per tonne-kilometre.'
+              }
+            ]
+          },
+          {
+            id: 'eol',
+            title: '5. End-of-Life & Circularity',
+            referenceFlow: 'End-of-life product treatment',
+            quantity: 1000,
+            unit: 'kg',
+            icon: 'recycle',
+            processes: [
+              {
+                id: 'eol-landfill',
+                uuid: 'proc-eol-landfill-001',
+                name: 'Landfill / No Recovery (0%)',
+                ef: 0.02,
+                source: 'Illustrative Waste Handling',
+                tag: 'BAU Linear',
+                tagColor: 'amber',
+                note: 'No material recovery credit.'
+              },
+              {
+                id: 'eol-50',
+                uuid: 'proc-eol-50-002',
+                name: 'Standard Recycling (50% Closed-Loop)',
+                ef: -4.50,
+                source: 'Module D Avoided Burden',
+                tag: 'Partial Credit',
+                tagColor: 'sky',
+                note: 'Offsets primary aluminium demand at end-of-life.'
+              },
+              {
+                id: 'eol-90',
+                uuid: 'proc-eol-90-003',
+                name: 'High-Circularity Recovery (90% Closed-Loop)',
+                ef: -8.10,
+                source: 'Capral EPD 90% Recovery',
+                tag: 'Circular Credit',
+                tagColor: 'emerald',
+                note: 'Reflects high recovery rate of extruded aluminium.'
+              }
+            ]
+          }
+        ]
+      },
+      beverage: {
+        id: 'beverage',
+        name: 'Beverage Packaging & Cold-Chain',
+        functionalUnit: '10,000 L packaged beverage delivered',
+        bauDefaults: {
+          packaging: 'pkg-glass',
+          electricity: 'bev-elec-qld',
+          heat: 'bev-heat-gas',
+          freight: 'bev-freight-road',
+          eol: 'bev-eol-landfill'
+        },
+        stages: [
+          {
+            id: 'packaging',
+            title: '1. Primary Packaging (450 kg eq.)',
+            referenceFlow: 'Containers for 10,000 L',
+            quantity: 450,
+            unit: 'kg',
+            icon: 'package',
+            processes: [
+              {
+                id: 'pkg-glass',
+                uuid: 'proc-pkg-glass-001',
+                name: 'Virgin Flint Glass Bottles (Heavy)',
+                ef: 1.25,
+                source: 'Illustrative Glass LCA',
+                tag: 'BAU Heavy',
+                tagColor: 'amber',
+                note: 'High furnace heat & heavy transport mass.'
+              },
+              {
+                id: 'pkg-vpet',
+                uuid: 'proc-pkg-vpet-002',
+                name: 'Virgin PET Bottles',
+                ef: 2.70,
+                source: 'Illustrative Polymer LCA',
+                tag: 'Fossil Resin',
+                tagColor: 'rose',
+                note: 'Lightweight, but fossil-derived virgin resin.'
+              },
+              {
+                id: 'pkg-rpet',
+                uuid: 'proc-pkg-rpet-003',
+                name: '100% Recycled rPET Bottles',
+                ef: 0.75,
+                source: 'Illustrative rPET LCA',
+                tag: 'Recycled Polymer',
+                tagColor: 'emerald',
+                note: 'Avoids virgin petrochemical resin.'
+              },
+              {
+                id: 'pkg-rcan',
+                uuid: 'proc-pkg-rcan-004',
+                name: 'High-Recycled Aluminium Cans',
+                ef: 0.55,
+                source: 'European Aluminium Benchmark',
+                tag: 'Lightweight Circular',
+                tagColor: 'emerald',
+                note: 'Low mass + high recycling rate.'
+              }
+            ]
+          },
+          {
+            id: 'electricity',
+            title: '2. Bottling & Cold Storage Power',
+            referenceFlow: 'Electricity, low voltage',
+            quantity: 1800,
+            unit: 'kWh',
+            icon: 'zap',
+            processes: [
+              {
+                id: 'bev-elec-qld',
+                uuid: 'proc-bev-elec-qld',
+                name: 'Grid Electricity — Queensland (NGA 2026)',
+                ef: 0.76,
+                source: 'DCCEEW NGA 2026',
+                tag: 'BAU (QLD)',
+                tagColor: 'amber',
+                note: '0.65 Scope 2 + 0.11 Scope 3.'
+              },
+              {
+                id: 'bev-elec-tas',
+                uuid: 'proc-bev-elec-tas',
+                name: 'Grid Electricity — Tasmania / SA (NGA 2026)',
+                ef: 0.24,
+                source: 'DCCEEW NGA 2026',
+                tag: 'Low-C Grid',
+                tagColor: 'sky',
+                note: '0.21 Scope 2 + 0.03 Scope 3.'
+              },
+              {
+                id: 'bev-elec-solar',
+                uuid: 'proc-bev-elec-solar',
+                name: 'Onsite Rooftop Solar + Battery',
+                ef: 0.03,
+                source: 'Lifecycle PV Benchmark',
+                tag: '100% Renewable',
+                tagColor: 'emerald',
+                note: 'Solar-powered bottling & chilling.'
+              }
+            ]
+          },
+          {
+            id: 'heat',
+            title: '3. Pasteurisation & CIP Heat',
+            referenceFlow: 'Hot water / steam energy',
+            quantity: 8,
+            unit: 'GJ',
+            icon: 'flame',
+            processes: [
+              {
+                id: 'bev-heat-gas',
+                uuid: 'proc-bev-heat-gas',
+                name: 'Natural Gas Steam Boiler (NGA 2026)',
+                ef: 60.33,
+                source: 'DCCEEW NGA 2026',
+                tag: 'BAU Fossil',
+                tagColor: 'amber',
+                note: '51.53 Scope 1 + 8.80 Scope 3.'
+              },
+              {
+                id: 'bev-heat-hp',
+                uuid: 'proc-bev-heat-hp',
+                name: 'High-Temp Heat Pump (COP 3.5, Coupled)',
+                ef: null,
+                coupledToElectricity: true,
+                cop: 3.5,
+                source: 'Coupled to Stage 2 Electricity',
+                tag: 'Electrified',
+                tagColor: 'sky',
+                note: 'Ideal for <90°C pasteurisation & CIP wash.'
+              },
+              {
+                id: 'bev-heat-bio',
+                uuid: 'proc-bev-heat-bio',
+                name: 'Biomethane Boiler (NGA 2026)',
+                ef: 4.13,
+                source: 'DCCEEW NGA 2026',
+                tag: 'Bio-Fuel',
+                tagColor: 'emerald',
+                note: 'Biogenic methane from anaerobic digestion.'
+              }
+            ]
+          },
+          {
+            id: 'freight',
+            title: '4. Refrigerated Distribution',
+            referenceFlow: 'Transport (10 t × 600 km)',
+            quantity: 6000,
+            unit: 't·km',
+            icon: 'truck',
+            processes: [
+              {
+                id: 'bev-freight-road',
+                uuid: 'proc-bev-road',
+                name: 'Diesel Refrigerated Truck',
+                ef: 0.12,
+                source: 'GLEC + Reefer Uplift',
+                tag: 'BAU',
+                tagColor: 'amber',
+                note: 'Includes ~20% fuel uplift for refrigeration.'
+              },
+              {
+                id: 'bev-freight-rail',
+                uuid: 'proc-bev-rail',
+                name: 'Intermodal Rail Freight',
+                ef: 0.022,
+                source: 'GLEC + Reefer',
+                tag: 'Modal Shift',
+                tagColor: 'sky',
+                note: 'Long-haul rail with last-mile truck.'
+              },
+              {
+                id: 'bev-freight-sea',
+                uuid: 'proc-bev-sea',
+                name: 'Coastal Sea Container',
+                ef: 0.008,
+                source: 'GLEC + Reefer',
+                tag: 'Low Carbon',
+                tagColor: 'emerald',
+                note: 'Coastal shipping for regional hubs.'
+              }
+            ]
+          },
+          {
+            id: 'eol',
+            title: '5. Container Recovery (EoL)',
+            referenceFlow: 'Post-consumer container fate',
+            quantity: 450,
+            unit: 'kg',
+            icon: 'recycle',
+            processes: [
+              {
+                id: 'bev-eol-landfill',
+                uuid: 'proc-bev-landfill',
+                name: 'Landfill Disposal',
+                ef: 0.05,
+                source: 'Waste Management',
+                tag: 'BAU Linear',
+                tagColor: 'amber',
+                note: 'No closed-loop recovery.'
+              },
+              {
+                id: 'bev-eol-cds',
+                uuid: 'proc-bev-cds',
+                name: 'Container Deposit Scheme (80% Recycled)',
+                ef: -0.45,
+                source: 'Module D Avoided Burden',
+                tag: 'Circular Credit',
+                tagColor: 'emerald',
+                note: 'Clean stream sorting enables bottle-to-bottle recycling.'
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const state = {
+      caseStudyId: 'aluminium',
+      selections: {},
+      baseline: {},
+      quantityMultiplier: 1.0,
+      targetReductionPct: 60,
+      savedScenarios: [],
+      activeTab: 'builder'
+    };
+
+    let stageChartInstance = null;
+    let scenariosChartInstance = null;
+
+    // =========================================================================
+    // CALCULATION ENGINE
+    // =========================================================================
+    function getCaseStudy() {
+      return CASE_STUDIES[state.caseStudyId];
+    }
+
+    function findProcess(stageId, procId) {
+      const stage = getCaseStudy().stages.find(s => s.id === stageId);
+      if (!stage) return null;
+      return stage.processes.find(p => p.id === procId) || stage.processes[0];
+    }
+
+    function computeStageEmissions(selectionMap) {
+      const cs = getCaseStudy();
+      const elecStage = cs.stages.find(s => s.id === 'electricity');
+      const elecProc = elecStage ? findProcess('electricity', selectionMap['electricity']) : null;
+      const elecEF = elecProc ? (elecProc.ef || 0) : 0;
+
+      const breakdown = [];
+      let grossPositive = 0;
+      let netTotal = 0;
+
+      cs.stages.forEach(stage => {
+        const proc = findProcess(stage.id, selectionMap[stage.id]);
+        const scaledQty = stage.quantity * state.quantityMultiplier;
+        let effectiveEF = proc.ef;
+        let totalKg = 0;
+
+        if (proc.coupledToElectricity) {
+          const kwhEl = (scaledQty * 277.778) / (proc.cop || 3.0);
+          totalKg = kwhEl * elecEF;
+          effectiveEF = scaledQty > 0 ? totalKg / scaledQty : 0;
+        } else {
+          totalKg = scaledQty * (proc.ef || 0);
+        }
+
+        if (totalKg > 0) grossPositive += totalKg;
+        netTotal += totalKg;
+
+        breakdown.push({
+          stageId: stage.id,
+          stageTitle: stage.title,
+          unit: stage.unit,
+          scaledQty,
+          process: proc,
+          effectiveEF,
+          totalKg
+        });
+      });
+
+      return { breakdown, grossPositive, netTotal };
+    }
+
+    // =========================================================================
+    // FORMATTERS & TOASTS
+    // =========================================================================
+    function fmtKg(val) {
+      if (!Number.isFinite(val)) return '0';
+      return Math.round(val).toLocaleString('en-US');
+    }
+
+    function fmtNum(val, decimals = 2) {
+      if (!Number.isFinite(val)) return '0';
+      return val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-900 text-white border-rose-700'
+        : 'bg-slate-900 text-white border-slate-700';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-lg border shadow-lg text-xs sm:text-sm font-medium transition-opacity duration-300 ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function tagBadgeClasses(color) {
+      const map = {
+        rose: 'bg-rose-50 text-rose-700 border-rose-200',
+        amber: 'bg-amber-50 text-amber-700 border-amber-200',
+        sky: 'bg-sky-50 text-sky-700 border-sky-200',
+        emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        slate: 'bg-slate-100 text-slate-700 border-slate-200'
+      };
+      return map[color] || map.slate;
+    }
+
+    // =========================================================================
+    // INITIALIZATION & CASE STUDY SWITCHING
+    // =========================================================================
+    function loadCaseStudy(id, clearSaved = true) {
+      state.caseStudyId = id;
+      const cs = getCaseStudy();
+      state.selections = { ...cs.bauDefaults };
+      state.baseline = { ...cs.bauDefaults };
+      if (clearSaved) {
+        state.savedScenarios = [
+          {
+            id: 'bau-initial',
+            name: 'Business-As-Usual (Baseline)',
+            selections: { ...cs.bauDefaults }
+          }
+        ];
+      }
+      populateInstructorStageDropdown();
+      renderAll();
+    }
+
+    function populateInstructorStageDropdown() {
+      const sel = document.getElementById('cp-stage');
+      if (!sel) return;
+      sel.innerHTML = getCaseStudy().stages
+        .map(s => `<option value="${s.id}">${s.title}</option>`)
+        .join('');
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function renderAll() {
+      const current = computeStageEmissions(state.selections);
+      const base = computeStageEmissions(state.baseline);
+
+      renderKPIs(current, base);
+      renderStagesGrid(current, base);
+      renderActiveSummary(current);
+      renderStageChart(current, base);
+      renderSystemGraph(current);
+      renderSavedScenarios(base);
+      renderJsonLdPreview(current);
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderKPIs(current, base) {
+      const cs = getCaseStudy();
+      document.getElementById('kpi-current-total').textContent = fmtKg(current.netTotal);
+      document.getElementById('kpi-fu-label').textContent = `per ${state.quantityMultiplier}× (${cs.functionalUnit})`;
+      document.getElementById('kpi-baseline-ref').textContent = `Baseline: ${fmtKg(base.netTotal)} kg CO₂e`;
+
+      const diff = current.netTotal - base.netTotal;
+      const rawPct = base.netTotal !== 0 ? ((-diff) / Math.abs(base.netTotal)) * 100 : 0;
+      const pct = Math.abs(rawPct) < 0.05 ? 0 : rawPct;
+
+      const pctEl = document.getElementById('kpi-reduction-pct');
+      const deltaEl = document.getElementById('kpi-delta-kg');
+
+      if (pct >= 0) {
+        pctEl.textContent = pct === 0 ? '0.0%' : `-${fmtNum(pct, 1)}%`;
+        pctEl.className = 'text-2xl font-bold text-emerald-600';
+        deltaEl.textContent = `-${fmtKg(Math.abs(diff))} kg CO₂e`;
+      } else {
+        pctEl.textContent = `+${fmtNum(Math.abs(pct), 1)}%`;
+        pctEl.className = 'text-2xl font-bold text-rose-600';
+        deltaEl.textContent = `+${fmtKg(Math.abs(diff))} kg CO₂e`;
+      }
+
+      let hotspot = current.breakdown[0];
+      current.breakdown.forEach(item => {
+        if (item.totalKg > hotspot.totalKg) hotspot = item;
+      });
+      const hotspotShare = current.grossPositive > 0 ? (hotspot.totalKg / current.grossPositive) * 100 : 0;
+      document.getElementById('kpi-hotspot-name').textContent = hotspot.stageTitle.replace(/^\d+\.\s*/, '');
+      document.getElementById('kpi-hotspot-share').textContent = `${fmtNum(hotspotShare, 1)}% of gross emissions (${fmtKg(hotspot.totalKg)} kg)`;
+
+      document.getElementById('target-pct-label').textContent = state.targetReductionPct;
+      const progress = state.targetReductionPct > 0 ? Math.max(0, Math.min(100, (pct / state.targetReductionPct) * 100)) : 0;
+      document.getElementById('kpi-goal-bar').style.width = `${progress}%`;
+
+      const badge = document.getElementById('kpi-goal-badge');
+      if (pct >= state.targetReductionPct) {
+        badge.textContent = 'Target Met';
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800';
+      } else {
+        badge.textContent = `${fmtNum(progress, 0)}% of Goal`;
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800';
+      }
+    }
+
+    function renderActiveSummary(current) {
+      const container = document.getElementById('active-summary-list');
+      container.innerHTML = current.breakdown.map(item => `
+        <div class="flex items-center justify-between gap-2">
+          <span class="truncate text-slate-600">${item.process.name}</span>
+          <span class="font-semibold text-slate-900 whitespace-nowrap">${fmtKg(item.totalKg)} kg</span>
+        </div>
+      `).join('');
+    }
+
+    function renderStagesGrid(current, base) {
+      const cs = getCaseStudy();
+      const grid = document.getElementById('stages-grid');
+
+      grid.innerHTML = cs.stages.map((stage, idx) => {
+        const curItem = current.breakdown[idx];
+        const baseItem = base.breakdown[idx];
+        const stageDelta = curItem.totalKg - baseItem.totalKg;
+        const deltaText = stageDelta === 0
+          ? 'At Baseline'
+          : (stageDelta < 0 ? `${fmtKg(stageDelta)} kg vs BAU` : `+${fmtKg(stageDelta)} kg vs BAU`);
+        const deltaColor = stageDelta < 0 ? 'text-emerald-600' : (stageDelta > 0 ? 'text-rose-600' : 'text-slate-500');
+
+        const optionsHtml = stage.processes.map(proc => {
+          const isSelected = state.selections[stage.id] === proc.id;
+          let procTotal = 0;
+          let efDisplay = '';
+
+          if (proc.coupledToElectricity) {
+            const elecProc = findProcess('electricity', state.selections['electricity']);
+            const elecEF = elecProc ? elecProc.ef : 0;
+            const kwhEl = (curItem.scaledQty * 277.778) / (proc.cop || 3.0);
+            procTotal = kwhEl * elecEF;
+            efDisplay = `Coupled (${fmtNum(procTotal / curItem.scaledQty, 1)} kg/${stage.unit})`;
+          } else {
+            procTotal = curItem.scaledQty * proc.ef;
+            efDisplay = `${proc.ef} kg CO₂e/${stage.unit}`;
+          }
+
+          return `
+            <button
+              type="button"
+              data-stage-id="${stage.id}"
+              data-proc-id="${proc.id}"
+              class="process-card w-full text-left p-3 rounded-lg border ${isSelected
+                ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600'
+                : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'}"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center border ${isSelected ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300 bg-white'}">
+                    ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                  </span>
+                  <span class="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">${proc.name}</span>
+                </div>
+                <span class="text-xs font-bold whitespace-nowrap ${procTotal < 0 ? 'text-emerald-700' : 'text-slate-800'}">
+                  ${fmtKg(procTotal)} kg
+                </span>
+              </div>
+
+              <div class="mt-1.5 pl-6 flex flex-wrap items-center justify-between gap-1.5">
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] font-medium ${tagBadgeClasses(proc.tagColor)}">${proc.tag}</span>
+                <span class="text-[11px] text-slate-500">${efDisplay}</span>
+              </div>
+              <p class="mt-1 pl-6 text-[11px] text-slate-500 leading-relaxed">${proc.note}</p>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                  <i data-lucide="${stage.icon}" class="w-4 h-4 text-emerald-600"></i>
+                  ${stage.title}
+                </h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Flow: ${fmtKg(curItem.scaledQty)} ${stage.unit} (${stage.referenceFlow})</p>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-bold text-slate-900">${fmtKg(curItem.totalKg)} kg</div>
+                <div class="text-[11px] font-medium ${deltaColor}">${deltaText}</div>
+              </div>
+            </div>
+            <div class="space-y-2">${optionsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.process-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sId = btn.getAttribute('data-stage-id');
+          const pId = btn.getAttribute('data-proc-id');
+          state.selections[sId] = pId;
+          renderAll();
+        });
+      });
+    }
+
+    function renderStageChart(current, base) {
+      const ctx = document.getElementById('stage-chart');
+      if (!ctx || typeof Chart === 'undefined') return;
+
+      const labels = current.breakdown.map(b => b.stageTitle.replace(/^\d+\.\s*/, ''));
+      const baseData = base.breakdown.map(b => Math.round(b.totalKg));
+      const curData = current.breakdown.map(b => Math.round(b.totalKg));
+
+      if (stageChartInstance) {
+        stageChartInstance.destroy();
+      }
+
+      stageChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Baseline (kg CO₂e)',
+              data: baseData,
+              backgroundColor: '#cbd5e1',
+              borderRadius: 4
+            },
+            {
+              label: 'Current Mix (kg CO₂e)',
+              data: curData,
+              backgroundColor: curData.map(v => v < 0 ? '#0ea5e9' : '#059669'),
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (c) => `${c.dataset.label}: ${Number(c.raw).toLocaleString()} kg CO₂e`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: '#f1f5f9' },
+              ticks: { font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: '500' } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderSystemGraph(current) {
+      const container = document.getElementById('system-graph-container');
+      const cs = getCaseStudy();
+
+      const nodesHtml = current.breakdown.map(item => {
+        const isCoupled = item.process.coupledToElectricity;
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between gap-1.5 relative">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${item.stageTitle.replace(/^\d+\.\s*/, '')}</span>
+              ${isCoupled ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 text-[10px] font-semibold">Coupled to Grid</span>' : ''}
+            </div>
+            <div class="text-xs font-bold text-slate-900 leading-snug">${item.process.name}</div>
+            <div class="text-[11px] text-slate-500">Input: ${fmtKg(item.scaledQty)} ${item.unit}</div>
+            <div class="pt-1.5 mt-1 border-t border-slate-200 flex items-center justify-between text-xs">
+              <span class="text-slate-500">GWP100:</span>
+              <span class="font-bold ${item.totalKg < 0 ? 'text-emerald-600' : 'text-slate-900'}">${fmtKg(item.totalKg)} kg CO₂e</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="min-w-[680px] space-y-4">
+          <div class="grid grid-cols-5 gap-3">
+            ${nodesHtml}
+          </div>
+          <div class="flex justify-center">
+            <div class="flex items-center gap-2 text-slate-400 text-xs font-medium">
+              <span>▼</span>
+              <span>Technosphere Flows Aggregated into Product System</span>
+              <span>▼</span>
+            </div>
+          </div>
+          <div class="max-w-md mx-auto bg-emerald-900 text-white rounded-xl p-4 shadow-md text-center">
+            <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Reference Product / Functional Unit</div>
+            <div class="text-sm sm:text-base font-bold mt-0.5">${state.quantityMultiplier}× ${cs.functionalUnit}</div>
+            <div class="text-2xl font-bold mt-2 text-emerald-200">${fmtKg(current.netTotal)} kg CO₂e</div>
+            <div class="text-[11px] text-emerald-300 mt-0.5">Method: TRACI 2.1 Global Warming (Net Total)</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSavedScenarios(base) {
+      document.getElementById('saved-count-badge').textContent = state.savedScenarios.length;
+      const tbody = document.getElementById('scenarios-table-body');
+
+      const computedScenarios = state.savedScenarios.map(sc => {
+        const res = computeStageEmissions(sc.selections);
+        const diffPct = base.netTotal !== 0 ? ((base.netTotal - res.netTotal) / Math.abs(base.netTotal)) * 100 : 0;
+        return { ...sc, res, diffPct };
+      });
+
+      tbody.innerHTML = computedScenarios.map(sc => {
+        const summaryChoices = sc.res.breakdown
+          .map(b => b.process.name.split('—')[0].split('(')[0].trim())
+          .join(' · ');
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-semibold text-slate-900">${sc.name}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${fmtKg(sc.res.netTotal)} kg CO₂e</td>
+            <td class="py-3 px-4 font-semibold ${sc.diffPct >= 0 ? 'text-emerald-600' : 'text-rose-600'}">
+              ${sc.diffPct >= 0 ? `-${fmtNum(sc.diffPct, 1)}%` : `+${fmtNum(Math.abs(sc.diffPct), 1)}%`}
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-500 max-w-xs truncate" title="${summaryChoices}">${summaryChoices}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+              <button type="button" data-load-sc="${sc.id}" class="text-xs font-medium px-2.5 py-1 rounded border border-slate-300 hover:bg-slate-100 text-slate-700">Load</button>
+              <button type="button" data-del-sc="${sc.id}" class="text-xs font-medium px-2.5 py-1 rounded border border-rose-200 hover:bg-rose-50 text-rose-600">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-load-sc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = state.savedScenarios.find(s => s.id === btn.getAttribute('data-load-sc'));
+          if (found) {
+            state.selections = { ...found.selections };
+            renderAll();
+            showToast(`Loaded "${found.name}" into Builder`);
+          }
+        });
+      });
+
+      tbody.querySelectorAll('[data-del-sc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-sc');
+          state.savedScenarios = state.savedScenarios.filter(s => s.id !== id);
+          renderSavedScenarios(base);
+        });
+      });
+
+      const ctx = document.getElementById('scenarios-chart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      if (scenariosChartInstance) scenariosChartInstance.destroy();
+
+      scenariosChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: computedScenarios.map(s => s.name),
+          datasets: [{
+            label: 'Total GWP100 (kg CO₂e)',
+            data: computedScenarios.map(s => Math.round(s.res.netTotal)),
+            backgroundColor: computedScenarios.map((_, i) => i === 0 ? '#94a3b8' : '#059669'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: '#f1f5f9' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function buildOpenLcaJsonLd(current) {
+      const cs = getCaseStudy();
+      return {
+        '@context': 'http://greendelta.github.io/olca-schema/context.jsonld',
+        '@type': 'ProductSystem',
+        name: `${cs.name} — Student Decarbonisation Mix`,
+        description: `Functional Unit: ${state.quantityMultiplier}x ${cs.functionalUnit}`,
+        targetAmount: state.quantityMultiplier,
+        processes: current.breakdown.map(b => ({
+          '@type': 'Process',
+          '@id': b.process.uuid,
+          name: b.process.name,
+          category: b.stageTitle,
+          quantitativeReference: {
+            amount: b.scaledQty,
+            unit: b.unit
+          },
+          exchanges: [
+            {
+              '@type': 'Exchange',
+              flow: { name: 'Carbon dioxide, fossil (CO2e)', flowType: 'ELEMENTARY_FLOW' },
+              amount: Number(b.totalKg.toFixed(2)),
+              unit: 'kg'
+            }
+          ],
+          dqEntry: b.process.source
+        })),
+        lciaResult: {
+          impactMethod: 'TRACI 2.1 (Global Warming, kg CO2 eq)',
+          totalKgCO2e: Number(current.netTotal.toFixed(2))
+        }
+      };
+    }
+
+    function renderJsonLdPreview(current) {
+      const pre = document.getElementById('jsonld-preview');
+      if (!pre) return;
+      const obj = buildOpenLcaJsonLd(current);
+      pre.textContent = JSON.stringify(obj, null, 2);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        state.activeTab = target;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        ['builder', 'graph', 'scenarios', 'instructor'].forEach(p => {
+          document.getElementById(`panel-${p}`).classList.toggle('hidden', p !== target);
+        });
+        renderAll();
+      });
+    });
+
+    document.getElementById('case-study-select').addEventListener('change', (e) => {
+      loadCaseStudy(e.target.value, true);
+      showToast('Switched case study');
+    });
+
+    document.getElementById('btn-reset-bau').addEventListener('click', () => {
+      state.selections = { ...getCaseStudy().bauDefaults };
+      renderAll();
+      showToast('Reset process mix to Business-As-Usual');
+    });
+
+    document.getElementById('btn-set-baseline').addEventListener('click', () => {
+      state.baseline = { ...state.selections };
+      renderAll();
+      showToast('Current process mix locked as Baseline');
+    });
+
+    document.getElementById('target-slider').addEventListener('input', (e) => {
+      state.targetReductionPct = Number(e.target.value);
+      renderAll();
+    });
+
+    document.getElementById('scale-slider').addEventListener('input', (e) => {
+      state.quantityMultiplier = Number(e.target.value);
+      document.getElementById('scale-val-label').textContent = `${state.quantityMultiplier.toFixed(1)}×`;
+      renderAll();
+    });
+
+    document.getElementById('btn-save-scenario').addEventListener('click', () => {
+      const input = document.getElementById('scenario-name-input');
+      const name = input.value.trim() || `Pathway ${state.savedScenarios.length + 1}`;
+      state.savedScenarios.push({
+        id: `sc-${Date.now()}`,
+        name,
+        selections: { ...state.selections }
+      });
+      input.value = '';
+      renderAll();
+      showToast(`Saved pathway "${name}"`);
+    });
+
+    document.getElementById('custom-process-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const stageId = document.getElementById('cp-stage').value;
+      const ef = parseFloat(document.getElementById('cp-ef').value);
+      const name = document.getElementById('cp-name').value.trim();
+      const source = document.getElementById('cp-source').value.trim() || 'Instructor Custom';
+      const note = document.getElementById('cp-note').value.trim() || 'Added by instructor for class exercise.';
+
+      if (!name || !Number.isFinite(ef)) {
+        showToast('Please enter a valid process name and emission factor.', 'error');
+        return;
+      }
+
+      const stage = getCaseStudy().stages.find(s => s.id === stageId);
+      const newId = `custom-${Date.now()}`;
+      stage.processes.push({
+        id: newId,
+        uuid: `proc-${newId}`,
+        name,
+        ef,
+        source,
+        tag: 'Custom',
+        tagColor: 'sky',
+        note
+      });
+      state.selections[stageId] = newId;
+      e.target.reset();
+      renderAll();
+      showToast(`Added "${name}" to ${stage.title}`);
+    });
+
+    document.getElementById('btn-download-jsonld').addEventListener('click', () => {
+      const current = computeStageEmissions(state.selections);
+      const dataStr = JSON.stringify(buildOpenLcaJsonLd(current), null, 2);
+      const blob = new Blob([dataStr], { type: 'application/ld+json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `openlca-${state.caseStudyId}-pathway.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded openLCA JSON-LD file');
+    });
+
+    document.getElementById('btn-copy-jsonld').addEventListener('click', () => {
+      const text = document.getElementById('jsonld-preview').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied JSON-LD to clipboard'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Copied JSON-LD to clipboard');
+      }
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const base = computeStageEmissions(state.baseline);
+      const rows = [['Pathway Name', 'Total GWP100 (kg CO2e)', 'Reduction vs Baseline (%)', 'Selected Processes']];
+      state.savedScenarios.forEach(sc => {
+        const res = computeStageEmissions(sc.selections);
+        const pct = base.netTotal !== 0 ? ((base.netTotal - res.netTotal) / Math.abs(base.netTotal)) * 100 : 0;
+        const procs = res.breakdown.map(b => `${b.stageTitle}: ${b.process.name}`).join(' | ');
+        rows.push([`"${sc.name}"`, res.netTotal.toFixed(2), pct.toFixed(1), `"${procs}"`]);
+      });
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `openlca-${state.caseStudyId}-pathways.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded CSV report');
+    });
+
+    document.getElementById('import-json-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.processes)) {
+            const cs = getCaseStudy();
+            let added = 0;
+            parsed.processes.forEach(p => {
+              const targetStage = cs.stages.find(s => s.id === p.stageId) || cs.stages[0];
+              if (p.name && Number.isFinite(Number(p.ef))) {
+                targetStage.processes.push({
+                  id: `imp-${Date.now()}-${added}`,
+                  uuid: p['@id'] || `proc-imp-${added}`,
+                  name: p.name,
+                  ef: Number(p.ef),
+                  source: p.source || 'Imported JSON',
+                  tag: 'Imported',
+                  tagColor: 'sky',
+                  note: p.note || 'Imported custom process.'
+                });
+                added++;
+              }
+            });
+            renderAll();
+            showToast(`Imported ${added} custom process(es)`);
+          } else {
+            showToast('JSON must contain a "processes" array with stageId, name, and ef.', 'error');
+          }
+        } catch (err) {
+          showToast('Invalid JSON file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function parseCsvLine(line) {
+      const result = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    document.getElementById('btn-csv-template').addEventListener('click', () => {
+      const sample = [
+        'stageId,name,ef,source,note',
+        'material,"Aluminium, primary ingot (NREL US LCI)",12.45,"NREL US LCI / TRACI 2.1","US grid mix average"',
+        'electricity,"Electricity, at grid, US (NREL)",0.48,"NREL US LCI / TRACI 2.1","1 kWh medium voltage"',
+        'heat,"Natural gas, combusted in industrial boiler",62.10,"NREL US LCI / TRACI 2.1","Per GJ thermal"',
+        'freight,"Transport, combination truck, diesel (NREL)",0.092,"NREL US LCI / TRACI 2.1","Per tonne-km"'
+      ].join('\n');
+      const blob = new Blob([sample], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nrel-traci-template.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded NREL / TRACI 2.1 CSV template');
+    });
+
+    document.getElementById('import-csv-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim().length > 0);
+          if (lines.length < 2) {
+            showToast('CSV needs a header row and at least one process row.', 'error');
+            return;
+          }
+          const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+          const idxStage = headers.findIndex(h => h.includes('stage'));
+          const idxName = headers.findIndex(h => h.includes('name') || h.includes('process'));
+          const idxEf = headers.findIndex(h => h === 'ef' || h.includes('gwp') || h.includes('co2') || h.includes('factor'));
+          const idxSource = headers.findIndex(h => h.includes('source') || h.includes('method'));
+          const idxNote = headers.findIndex(h => h.includes('note') || h.includes('desc'));
+
+          if (idxName === -1 || idxEf === -1) {
+            showToast('CSV must include "name" and "ef" (or "gwp") columns.', 'error');
+            return;
+          }
+
+          const cs = getCaseStudy();
+          let added = 0;
+          for (let i = 1; i < lines.length; i++) {
+            const cols = parseCsvLine(lines[i]);
+            const name = cols[idxName];
+            const ef = parseFloat(cols[idxEf]);
+            if (!name || !Number.isFinite(ef)) continue;
+            const stageIdRaw = idxStage >= 0 ? cols[idxStage] : '';
+            const targetStage = cs.stages.find(s => s.id === stageIdRaw) || cs.stages[0];
+            targetStage.processes.push({
+              id: `csv-${Date.now()}-${added}`,
+              uuid: `proc-nrel-${Date.now()}-${added}`,
+              name,
+              ef,
+              source: (idxSource >= 0 && cols[idxSource]) ? cols[idxSource] : 'NREL / TRACI 2.1',
+              tag: 'NREL / TRACI',
+              tagColor: 'sky',
+              note: (idxNote >= 0 && cols[idxNote]) ? cols[idxNote] : 'Imported from TRACI 2.1 CSV.'
+            });
+            added++;
+          }
+          renderAll();
+          showToast(`Imported ${added} process(es) from CSV`);
+        } catch (err) {
+          showToast('Could not parse CSV file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btn-export-classpack').addEventListener('click', () => {
+      const pack = {
+        caseStudyId: state.caseStudyId,
+        caseStudies: CASE_STUDIES
+      };
+      const blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'class-pack.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded class-pack.json (host beside index.html on GitHub Pages)');
+    });
+
+    async function bootApp() {
+      try {
+        const res = await fetch('./class-pack.json');
+        if (res.ok) {
+          const pack = await res.json();
+          if (pack && pack.caseStudies) {
+            Object.assign(CASE_STUDIES, pack.caseStudies);
+            loadCaseStudy(pack.caseStudyId || 'aluminium', true);
+            showToast('Loaded instructor class-pack.json');
+            return;
+          }
+        }
+      } catch (e) {
+        // No external class-pack.json present; use built-in datasets
+      }
+      loadCaseStudy('aluminium', true);
+    }
+
+    // Boot
+    bootApp();
+  </script>
+</body>
+</html>

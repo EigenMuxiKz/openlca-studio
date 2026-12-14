@@ -1,0 +1,1189 @@
+{
+  "caseStudyId": "aluminium",
+  "caseStudies": {
+    "aluminium": {
+      "id": "aluminium",
+      "name": "NREL US LCI \u2014 TRACI 2.1 Teaching Pack",
+      "functionalUnit": "1 unit combined product system",
+      "bauDefaults": {
+        "material": "nrel-e4a61018-9f9",
+        "electricity": "nrel-f5929f85-57e",
+        "heat": "nrel-33f08f48-349",
+        "freight": "nrel-d20197e1-967",
+        "eol": "nrel-19a6cfe6-041"
+      },
+      "stages": [
+        {
+          "id": "material",
+          "title": "1. Raw Materials & Products",
+          "referenceFlow": "Material input",
+          "quantity": 1,
+          "unit": "unit",
+          "icon": "package",
+          "processes": [
+            {
+              "id": "nrel-e4a61018-9f9",
+              "uuid": "e4a61018-9f98-3049-95c1-33b1acaa904e",
+              "name": "Acetic acid, at plant",
+              "ef": 1.2972,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-0e42a306-ee2",
+              "uuid": "0e42a306-ee2d-362e-8bc3-580000096459",
+              "name": "Acrylonitrile-butadiene-styrene, ABS, copolymer resin, at plant",
+              "ef": 4.7546,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3252: Resin, Synthetic Rubber, and Artificial and Synthetic Fibers and Filaments Manufacturing"
+            },
+            {
+              "id": "nrel-13abc978-777",
+              "uuid": "13abc978-777f-4929-9990-4f53976d032f",
+              "name": "Acrylonitrile; at plant",
+              "ef": 3.3934,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-3923a22e-b44",
+              "uuid": "3923a22e-b443-4e5c-987f-7b4dee0c58b6",
+              "name": "Activated carbon, at plant",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "NREL US LCI unit process"
+            },
+            {
+              "id": "nrel-91beb684-4d0",
+              "uuid": "91beb684-4d04-38b9-8800-a274762a9d44",
+              "name": "Alumina, at plant",
+              "ef": 1.9998,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-a8eb9a6a-e8e",
+              "uuid": "a8eb9a6a-e8e6-3da6-a3ab-20dcf68e883a",
+              "name": "Aluminum ingot, production mix, at plant",
+              "ef": 4.5758,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-2b196386-eb1",
+              "uuid": "2b196386-eb1a-352a-aeda-4d003144f6df",
+              "name": "Aluminum, cold rolling, at plant",
+              "ef": 5.1802,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-77fe2197-886",
+              "uuid": "77fe2197-8861-3569-8d85-07151789b1e7",
+              "name": "Aluminum, extrusion, at plant",
+              "ef": 6.4562,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-381d3e3d-29a",
+              "uuid": "381d3e3d-29ae-3101-a95b-56a4cec08486",
+              "name": "Aluminum, hot rolling, at plant",
+              "ef": 3.8748,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-99963138-ddf",
+              "uuid": "99963138-ddf9-3b32-9e93-69593d76cb08",
+              "name": "Aluminum, primary ingot, at plant",
+              "ef": 8.8175,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-21aeedbf-933",
+              "uuid": "21aeedbf-933a-3570-8b9e-a44dc6fa6637",
+              "name": "Aluminum, primary, ingot, at plant, 1998",
+              "ef": 15.73,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-4b0fe164-84c",
+              "uuid": "4b0fe164-84c7-31e2-a3fc-ff570cd264e1",
+              "name": "Aluminum, primary, smelt, at plant",
+              "ef": 15.3685,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-bcc68f88-deb",
+              "uuid": "bcc68f88-debb-3fc3-93ee-5ceadcef0b14",
+              "name": "Aluminum, secondary ingot, at plant",
+              "ef": 0.6604,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-eb50f56e-310",
+              "uuid": "eb50f56e-3104-3eb1-8d18-7add74f841e7",
+              "name": "Aluminum, secondary, extruded",
+              "ef": 1.2633,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-f525f32d-e3e",
+              "uuid": "f525f32d-e3e4-3434-883d-e4b224a47524",
+              "name": "Aluminum, secondary, ingot, at plant, 1998",
+              "ef": 0.6263,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-3d53c055-f03",
+              "uuid": "3d53c055-f03b-381f-966e-6d61abbe88a0",
+              "name": "Aluminum, secondary, ingot, from automotive scrap, at plant",
+              "ef": 0.642,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-9cc8fafa-e23",
+              "uuid": "9cc8fafa-e232-3d86-a473-6b5d04431999",
+              "name": "Aluminum, secondary, ingot, from beverage cans, at plant",
+              "ef": 0.642,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-3f888c9f-35e",
+              "uuid": "3f888c9f-35e2-3162-bc14-49700cff888c",
+              "name": "Aluminum, secondary, rolled",
+              "ef": 1.1804,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-a9fd0eec-60d",
+              "uuid": "a9fd0eec-60dd-3506-8a22-6f8715f80f4e",
+              "name": "Aluminum, secondary, shape casted",
+              "ef": 2.0863,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-0f02f4bf-055",
+              "uuid": "0f02f4bf-055b-35ff-ac40-1a21be06165f",
+              "name": "Aluminum, sheet, coated, at plant",
+              "ef": 1.3097020847900013e+22,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-363e9105-a6e",
+              "uuid": "363e9105-a6ea-356e-a537-06c9facf5b14",
+              "name": "Aniline; at plant",
+              "ef": 4.9051,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-caefe875-856",
+              "uuid": "caefe875-8560-3e7f-a8b7-a002485f75d6",
+              "name": "Anode, at plant",
+              "ef": 2.2189,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3313: Alumina and Aluminum Production and Processing"
+            },
+            {
+              "id": "nrel-de182d9f-35b",
+              "uuid": "de182d9f-35b5-333a-8012-445b93549447",
+              "name": "Anthracite coal, at mine",
+              "ef": 0.6894,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "21: Mining, Quarrying, and Oil and Gas Extraction/2121: Coal Mining"
+            },
+            {
+              "id": "nrel-28d7d56e-a75",
+              "uuid": "28d7d56e-a751-492c-9bb1-08f19ea4ac37",
+              "name": "Asphalt binder, 0.5% polyphosphoric acid (PPA), consumption mix, at terminal, from crude oil, 0.5% polyphosphoric acid",
+              "ef": 0.6452,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "42: Wholesale Trade/4247: Petroleum and Petroleum Products Merchant Wholesalers"
+            },
+            {
+              "id": "nrel-bbf3dc45-a37",
+              "uuid": "bbf3dc45-a370-405e-8996-7358b7f1841c",
+              "name": "Asphalt binder, 3.5% styrene-butadiene-styrene (SBS), consumption mix, at terminal, from crude oil, 3.5% styrene-butadiene-styrene",
+              "ef": 0.7538,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "42: Wholesale Trade/4247: Petroleum and Petroleum Products Merchant Wholesalers"
+            }
+          ]
+        },
+        {
+          "id": "electricity",
+          "title": "2. Electricity & Power",
+          "referenceFlow": "Electricity input",
+          "quantity": 1,
+          "unit": "kWh",
+          "icon": "zap",
+          "processes": [
+            {
+              "id": "nrel-f5929f85-57e",
+              "uuid": "f5929f85-57e3-41b2-898e-575580a27679",
+              "name": "CO2-capture",
+              "ef": 0.671,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "Natural Gas Power Plant _wCCS"
+            },
+            {
+              "id": "nrel-6f2479ee-24e",
+              "uuid": "6f2479ee-24e7-4cba-8290-efb0d27858ef",
+              "name": "Electricity with CCS",
+              "ef": 0.5396,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "Natural Gas Power Plant _wCCS"
+            },
+            {
+              "id": "nrel-16bd0cdc-b68",
+              "uuid": "16bd0cdc-b682-4f8a-8df1-8728e7642ea8",
+              "name": "Electricity with CCS_cement",
+              "ef": -0.2907,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "Cement_with_CCS"
+            },
+            {
+              "id": "nrel-e5856077-a96",
+              "uuid": "e5856077-a966-4692-9d10-e747237d4fa6",
+              "name": "Electricity, Eastern US, 2014",
+              "ef": 0.1453,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "MJ",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-7d66e309-577",
+              "uuid": "7d66e309-5774-4aea-88ce-56868c6f54a7",
+              "name": "Electricity, Western US, 2014",
+              "ef": 0.1021,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "MJ",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-a6260670-e98",
+              "uuid": "a6260670-e98e-3917-98bd-c14acb79fdf7",
+              "name": "Electricity, alumina refining regions",
+              "ef": 0.8859,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-4d21df14-9a7",
+              "uuid": "4d21df14-9a73-31ce-9a5f-dee0cd2a2aed",
+              "name": "Electricity, aluminum smelting and ingot casting regions",
+              "ef": 0.3871,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-89389d98-1ba",
+              "uuid": "89389d98-1ba6-30c5-9c33-92443694936b",
+              "name": "Electricity, at Grid, US, 2010",
+              "ef": 0.5634,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-e6586e69-95a",
+              "uuid": "e6586e69-95a4-3396-a934-f379fbdd28f4",
+              "name": "Electricity, at cogen, for natural gas turbine",
+              "ef": 0.0397,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-ab7f18b8-9e1",
+              "uuid": "ab7f18b8-9e1b-4efc-a690-5d9ffe6e0cc1",
+              "name": "Electricity, at grid, CN, 2018",
+              "ef": 0.7811,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "MJ",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-6023a2bf-2d4",
+              "uuid": "6023a2bf-2d42-348b-bee7-caae15319edb",
+              "name": "Electricity, bauxite mining regions",
+              "ef": 1.7566,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-dfdb7eba-dfc",
+              "uuid": "dfdb7eba-dfc4-3d24-9683-58b8b0ee1346",
+              "name": "Electricity, biomass, at power plant",
+              "ef": 0.0484,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-66280f03-b26",
+              "uuid": "66280f03-b26f-35c4-bda2-3d4a8652943a",
+              "name": "Electricity, bituminous coal, at power plant",
+              "ef": 1.1,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-4b3de918-4d3",
+              "uuid": "4b3de918-4d30-3184-bdaa-60d8575c5af4",
+              "name": "Electricity, diesel, at power plant",
+              "ef": 2.3252,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-5b26dd62-5ab",
+              "uuid": "5b26dd62-5ab0-3822-b39c-6aa187efc9e5",
+              "name": "Electricity, lignite coal, at power plant",
+              "ef": 1.2154,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-fa379f16-c09",
+              "uuid": "fa379f16-c09a-4e70-8595-45c69162215c",
+              "name": "Electricity, natural gas, at power plant",
+              "ef": 0.2116,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "MJ",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-2b091e0d-d0d",
+              "uuid": "2b091e0d-d0de-31a1-89db-3f51a9c5cf12",
+              "name": "Electricity, nuclear, at power plant",
+              "ef": 0.0022,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-e391a117-69a",
+              "uuid": "e391a117-69ae-3550-987a-8f28a1444eb9",
+              "name": "Electricity, residual fuel oil, at power plant",
+              "ef": 1.8708,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kWh",
+              "tagColor": "sky",
+              "note": "22: Utilities/2211: Electric Power Generation, Transmission and Distribution"
+            },
+            {
+              "id": "nrel-0d4adbb3-81b",
+              "uuid": "0d4adbb3-81bb-45c5-bf26-734c76ff3108",
+              "name": "Hydrochloric acid, HCl; MDI coproduct; at plant, 100% HCl",
+              "ef": 0.4517,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-9ee66dd5-dcc",
+              "uuid": "9ee66dd5-dcc9-3e94-9da3-3a7cc6cddeb3",
+              "name": "Hydrochloric acid, without water, in 30% solution state, at plant ",
+              "ef": 1.6795,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-f179f70b-5b1",
+              "uuid": "f179f70b-5b18-4602-9513-18ed79485ac7",
+              "name": "Hydrogen, chlor-alkali average, membrane cell; at plant",
+              "ef": 0.1,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-4eaec911-05e",
+              "uuid": "4eaec911-05e8-304e-b7a6-98ce06fc9820",
+              "name": "Hydrogen, liquid, synthesis gas, at plant",
+              "ef": 9.272,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-f00a298a-295",
+              "uuid": "f00a298a-295f-4fbc-b463-45f8e96f018b",
+              "name": "Hydrogen; proton exchange membrane water electrolysis; at plant",
+              "ef": 0.0104,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-11fd1835-fc2",
+              "uuid": "11fd1835-fc23-43a7-a8a0-58feec4fd506",
+              "name": "Hydrogen; proton exchange membrane water electrolysis; at plant _Renewable elect",
+              "ef": 0.0104,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-697947c1-fc3",
+              "uuid": "697947c1-fc38-4406-bee1-d1e5baaa71d8",
+              "name": "Hydrogen; small scale-steam methane reforming; at plant",
+              "ef": 2.724180336364566e+17,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            }
+          ]
+        },
+        {
+          "id": "heat",
+          "title": "3. Process Heat & Fuels",
+          "referenceFlow": "Thermal energy",
+          "quantity": 1,
+          "unit": "MJ",
+          "icon": "flame",
+          "processes": [
+            {
+              "id": "nrel-33f08f48-349",
+              "uuid": "33f08f48-349e-31f1-b600-aa7e9713ca50",
+              "name": "Ammonia, steam reforming, liquid, at plant",
+              "ef": 0.6165,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3253: Pesticide, Fertilizer, and Other Agricultural Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-27e8fce4-a5c",
+              "uuid": "27e8fce4-a5c1-37af-84b9-763582a5ca3e",
+              "name": "Anthracite coal, combusted in industrial boiler",
+              "ef": 3.6054,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            },
+            {
+              "id": "nrel-26465530-69f",
+              "uuid": "26465530-69ff-3c68-834f-c67ccb6ee1b2",
+              "name": "Bituminous coal, combusted in industrial boiler",
+              "ef": 2.9694,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            },
+            {
+              "id": "nrel-accc6b3b-679",
+              "uuid": "accc6b3b-6793-3964-b89d-82066f6977fc",
+              "name": "Bituminous coal, combusted in industrial boiler, at pulp and paper mill (EXCL.)",
+              "ef": 2.9191,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3221: Pulp, Paper, and Paperboard Mills"
+            },
+            {
+              "id": "nrel-c493f95f-014",
+              "uuid": "c493f95f-0143-3c66-b62a-3494133eb337",
+              "name": "Coil, coating, m2, at plant",
+              "ef": 1.7070019583740383e+24,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m2",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3328: Coating, Engraving, Heat Treating, and Allied Activities"
+            },
+            {
+              "id": "nrel-53804132-4bd",
+              "uuid": "53804132-4bd6-3b18-bfbd-14ac762431ef",
+              "name": "Diesel, combusted in industrial boiler",
+              "ef": 6.774,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "l",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            },
+            {
+              "id": "nrel-0924e625-e20",
+              "uuid": "0924e625-e201-374c-8628-0c44df929cdd",
+              "name": "Diesel, combusted in industrial boiler, at pulp and paper mill (EXCL.)",
+              "ef": 6.7714,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "l",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3221: Pulp, Paper, and Paperboard Mills"
+            },
+            {
+              "id": "nrel-7aa8e2ff-0e2",
+              "uuid": "7aa8e2ff-0e2f-3e6c-b168-ec5168b4be6a",
+              "name": "Ethanol, denatured, wheat straw, biochemical",
+              "ef": 0.9548,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3251: Basic Chemical Manufacturing"
+            },
+            {
+              "id": "nrel-14b0912f-fb6",
+              "uuid": "14b0912f-fb6d-321d-8f42-0ea35918689f",
+              "name": "Fertilizer, winter wheat straw, 2022",
+              "ef": 0.0027,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m2",
+              "tagColor": "sky",
+              "note": "11: Agriculture, Forestry, Fishing and Hunting/1151: Support Activities for Crop Production"
+            },
+            {
+              "id": "nrel-41ecdfe1-802",
+              "uuid": "41ecdfe1-8026-3373-96c4-ee1921f2525c",
+              "name": "Galvanized steel coil, coated, at plant",
+              "ef": 1.5151546939890379e+22,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3328: Coating, Engraving, Heat Treating, and Allied Activities"
+            },
+            {
+              "id": "nrel-786522bf-e3a",
+              "uuid": "786522bf-e3a2-3db6-8794-a8d26a370faa",
+              "name": "Harvest, wheat, single pass",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m2",
+              "tagColor": "sky",
+              "note": "11: Agriculture, Forestry, Fishing and Hunting/1151: Support Activities for Crop Production"
+            },
+            {
+              "id": "nrel-396f5200-019",
+              "uuid": "396f5200-0194-30c3-8b5f-96a33bde9c6c",
+              "name": "Heat, drying veneer, hardwood, at veneer mill, E",
+              "ef": 28520950.4861,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "MJ",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3212: Veneer, Plywood, and Engineered Wood Product Manufacturing"
+            },
+            {
+              "id": "nrel-0853441e-0b1",
+              "uuid": "0853441e-0b11-30f6-87c5-00ca7df78e21",
+              "name": "Heat, indirect, heated zones, softwood, plywood veneer drying, AP-42",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3212: Veneer, Plywood, and Engineered Wood Product Manufacturing"
+            },
+            {
+              "id": "nrel-6b80eeee-54e",
+              "uuid": "6b80eeee-54ed-3f0f-82cd-8c29e3aa5d24",
+              "name": "Heat, onsite boiler, hardwood mill average, NE-NC",
+              "ef": 9.3977,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "MJ",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            },
+            {
+              "id": "nrel-d85c6177-458",
+              "uuid": "d85c6177-4580-35f0-afd6-52125ababf10",
+              "name": "Heat, onsite boiler, hardwood mill, average, SE",
+              "ef": 2.0307723866010512e+17,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "MJ",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            },
+            {
+              "id": "nrel-b6884185-30b",
+              "uuid": "b6884185-30b8-391a-9dff-dbded4429a66",
+              "name": "Hog fuel, pur., combusted in industrial boiler, at pulp and paper mill (EXCL.)",
+              "ef": 1.8353,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3221: Pulp, Paper, and Paperboard Mills"
+            },
+            {
+              "id": "nrel-7906c042-733",
+              "uuid": "7906c042-7330-3046-9b9a-92a4af4f2150",
+              "name": "Hog fuel, self-gen., combusted in ind. boiler, at pulp and paper mill (EXCL.)",
+              "ef": 1.8353,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3221: Pulp, Paper, and Paperboard Mills"
+            },
+            {
+              "id": "nrel-d549cd32-3e8",
+              "uuid": "d549cd32-3e84-327e-86e8-452772ff7c56",
+              "name": "LPG, combusted in industrial boiler, at pulp and paper mill (EXCL.)",
+              "ef": 5.7999,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "l",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3221: Pulp, Paper, and Paperboard Mills"
+            },
+            {
+              "id": "nrel-1b0f75b8-e74",
+              "uuid": "1b0f75b8-e749-3eb2-8727-de6a22f60646",
+              "name": "Lignite coal, combusted in industrial boiler",
+              "ef": 2.4533,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            },
+            {
+              "id": "nrel-4eec7a31-b92",
+              "uuid": "4eec7a31-b920-3f91-b7c3-924f2aa92ecc",
+              "name": "Liquefied petroleum gas, combusted in industrial boiler",
+              "ef": 5.8085,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "l",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            },
+            {
+              "id": "nrel-f347daea-82b",
+              "uuid": "f347daea-82be-4e62-8872-a0dc0ca24ca3",
+              "name": "Natural gas, combusted in industrial boiler",
+              "ef": 2.5536,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m3",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            },
+            {
+              "id": "nrel-4d7e8233-af8",
+              "uuid": "4d7e8233-af87-31fc-b497-592383d4008a",
+              "name": "Natural gas, combusted in industrial boiler, at pulp and paper mill (EXCL.)",
+              "ef": 2.3431,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m3",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3221: Pulp, Paper, and Paperboard Mills"
+            },
+            {
+              "id": "nrel-b355f122-dc4",
+              "uuid": "b355f122-dc4e-4224-aafa-d43c3b57db7b",
+              "name": "Natural gas, combusted in industrial equipment",
+              "ef": 2.5475,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m3",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            },
+            {
+              "id": "nrel-7ee5b4ca-1a5",
+              "uuid": "7ee5b4ca-1a5e-3d26-8e79-0805a115e444",
+              "name": "RFO, combusted in industrial boiler, at pulp and paper mill (EXCL.)",
+              "ef": 7.3098,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "l",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3221: Pulp, Paper, and Paperboard Mills"
+            },
+            {
+              "id": "nrel-9d9b6815-934",
+              "uuid": "9d9b6815-9349-30af-869b-57362428c42e",
+              "name": "Residual fuel oil, combusted in industrial boiler",
+              "ef": 7.3123,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "l",
+              "tagColor": "sky",
+              "note": "22: Utilities/2213: Water, Sewage and Other Systems"
+            }
+          ]
+        },
+        {
+          "id": "freight",
+          "title": "4. Freight & Transport",
+          "referenceFlow": "Transport",
+          "quantity": 1,
+          "unit": "t\u00b7km",
+          "icon": "truck",
+          "processes": [
+            {
+              "id": "nrel-d20197e1-967",
+              "uuid": "d20197e1-967f-35cb-95c1-0dbde806c367",
+              "name": "Aluminum recovery, transport, to plant",
+              "ef": 0.0706,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5621: Waste Collection"
+            },
+            {
+              "id": "nrel-65d88b9a-d73",
+              "uuid": "65d88b9a-d73a-354d-b9ff-c8503ec42c78",
+              "name": "Automotive painting, electrocoating, per m2",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m2",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3362: Motor Vehicle Body and Trailer Manufacturing"
+            },
+            {
+              "id": "nrel-d7ac2a60-06a",
+              "uuid": "d7ac2a60-06a2-347b-a761-562e1442844a",
+              "name": "Automotive painting, electrocoating, per vehicle",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "Item(s)",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3362: Motor Vehicle Body and Trailer Manufacturing"
+            },
+            {
+              "id": "nrel-b096119c-d49",
+              "uuid": "b096119c-d496-3c65-b3fe-9a65a09187a8",
+              "name": "Automotive painting, pretreatment",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m2",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3362: Motor Vehicle Body and Trailer Manufacturing"
+            },
+            {
+              "id": "nrel-ac1515a9-6ed",
+              "uuid": "ac1515a9-6ed3-347e-8e33-cd870a2de574",
+              "name": "Automotive painting, top coat, per m2",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m2",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3362: Motor Vehicle Body and Trailer Manufacturing"
+            },
+            {
+              "id": "nrel-065d2f03-1ed",
+              "uuid": "065d2f03-1ed0-3789-aa2d-651a29287d08",
+              "name": "Automotive painting, top coat, per vehicle",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "Item(s)",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3362: Motor Vehicle Body and Trailer Manufacturing"
+            },
+            {
+              "id": "nrel-9109d57c-823",
+              "uuid": "9109d57c-8234-3569-a2e6-0e4671b524d9",
+              "name": "Corn grain, at conversion plant, 2022",
+              "ef": -1.2845,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4842: Specialized Freight Trucking"
+            },
+            {
+              "id": "nrel-8ccbedef-d72",
+              "uuid": "8ccbedef-d726-3fae-a848-a6d41aeab5a4",
+              "name": "Corn stover, at conversion plant, 2022",
+              "ef": 13.0965,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4842: Specialized Freight Trucking"
+            },
+            {
+              "id": "nrel-2753c5de-221",
+              "uuid": "2753c5de-221b-369a-84de-689d354b8b2d",
+              "name": "Forest residue, preprocessed, at conversion facility",
+              "ef": 0.0242,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4842: Specialized Freight Trucking"
+            },
+            {
+              "id": "nrel-bbb16d92-dd0",
+              "uuid": "bbb16d92-dd0c-33c5-92c7-feca45646d83",
+              "name": "Railroad tie, hardwood, rough, green, at sawmill, SE",
+              "ef": 9067893325024.412,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3211: Sawmills and Wood Preservation"
+            },
+            {
+              "id": "nrel-a24e59f5-c15",
+              "uuid": "a24e59f5-c156-398d-9a15-7d853ef2bf37",
+              "name": "Railroad ties, hardwood, creosote treated, SE",
+              "ef": 4380356492377540.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m3",
+              "tagColor": "sky",
+              "note": "31-33: Manufacturing/3211: Sawmills and Wood Preservation"
+            },
+            {
+              "id": "nrel-4c6f7612-c4b",
+              "uuid": "4c6f7612-c4b8-36d1-803a-8fb067b1b319",
+              "name": "Switchgrass, at conversion plant, 2022",
+              "ef": -1.3909,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4842: Specialized Freight Trucking"
+            },
+            {
+              "id": "nrel-61ff7eba-184",
+              "uuid": "61ff7eba-1846-30cb-9840-33939ee0dc26",
+              "name": "Transport, aircraft, freight",
+              "ef": 2.2798,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4811: Scheduled Air Transportation"
+            },
+            {
+              "id": "nrel-099c3d09-08a",
+              "uuid": "099c3d09-08a3-3cac-9ffd-0558c12033b9",
+              "name": "Transport, barge, average fuel mix",
+              "ef": 0.05,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4832: Inland Water Transportation"
+            },
+            {
+              "id": "nrel-c2300fc3-549",
+              "uuid": "c2300fc3-5496-3d12-9135-67dc0ef740c9",
+              "name": "Transport, barge, diesel powered",
+              "ef": 0.0503,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4832: Inland Water Transportation"
+            },
+            {
+              "id": "nrel-eaff3c91-b8c",
+              "uuid": "eaff3c91-b8ce-38a1-a3ba-1fe0c9d4041c",
+              "name": "Transport, barge, residual fuel oil powered",
+              "ef": 0.0491,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4832: Inland Water Transportation"
+            },
+            {
+              "id": "nrel-dce702f1-03a",
+              "uuid": "dce702f1-03a1-3fe9-bb48-94a5217fd8cb",
+              "name": "Transport, combination truck, average fuel mix",
+              "ef": 0.1905,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4841: General Freight Trucking"
+            },
+            {
+              "id": "nrel-34156f3c-28e",
+              "uuid": "34156f3c-28ef-33db-9ad0-6293a2aa0d52",
+              "name": "Transport, combination truck, diesel powered",
+              "ef": 0.1905,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4841: General Freight Trucking"
+            },
+            {
+              "id": "nrel-463d05c9-8c1",
+              "uuid": "463d05c9-8c19-3030-8b9f-380c098f5116",
+              "name": "Transport, combination truck, gasoline powered",
+              "ef": 0.1726,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4841: General Freight Trucking"
+            },
+            {
+              "id": "nrel-a685da05-1a4",
+              "uuid": "a685da05-1a42-3fe1-a68b-6db458be5e07",
+              "name": "Transport, combination truck, long-haul, diesel powered",
+              "ef": 0.2051,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4841: General Freight Trucking"
+            },
+            {
+              "id": "nrel-67759511-860",
+              "uuid": "67759511-8607-395d-8d34-8636b1e47754",
+              "name": "Transport, combination truck, long-haul, diesel powered, Alaska",
+              "ef": 0.1901,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4841: General Freight Trucking"
+            },
+            {
+              "id": "nrel-c61b85fc-217",
+              "uuid": "c61b85fc-217c-32c1-b313-ba8efb80e378",
+              "name": "Transport, combination truck, long-haul, diesel powered, Central",
+              "ef": 0.2098,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4841: General Freight Trucking"
+            },
+            {
+              "id": "nrel-eb180616-860",
+              "uuid": "eb180616-8607-3906-9bf7-2d97b4cca501",
+              "name": "Transport, combination truck, long-haul, diesel powered, East North Central",
+              "ef": 0.1988,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4841: General Freight Trucking"
+            },
+            {
+              "id": "nrel-c069b1d6-659",
+              "uuid": "c069b1d6-6596-356b-81f9-16f3d65bd6b1",
+              "name": "Transport, combination truck, long-haul, diesel powered, Hawaii",
+              "ef": 0.2018,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4841: General Freight Trucking"
+            },
+            {
+              "id": "nrel-2b3fcaef-9b1",
+              "uuid": "2b3fcaef-9b14-3a05-9208-ef23cf7ebdea",
+              "name": "Transport, combination truck, long-haul, diesel powered, Northeast",
+              "ef": 0.2029,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "t*km",
+              "tagColor": "sky",
+              "note": "48-49: Transportation and Warehousing/4841: General Freight Trucking"
+            }
+          ]
+        },
+        {
+          "id": "eol",
+          "title": "5. End-of-Life & Waste",
+          "referenceFlow": "Waste treatment",
+          "quantity": 1,
+          "unit": "kg",
+          "icon": "recycle",
+          "processes": [
+            {
+              "id": "nrel-19a6cfe6-041",
+              "uuid": "19a6cfe6-0417-40fb-8aca-e7d3df18db02",
+              "name": "Cup Use and Disposal",
+              "ef": 674563612.6925,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "ml",
+              "tagColor": "sky",
+              "note": "Paper cup LCA"
+            },
+            {
+              "id": "nrel-742c8ddc-a03",
+              "uuid": "742c8ddc-a032-44fe-bbc0-6b27b777f654",
+              "name": "Cup Use and Disposal_LE",
+              "ef": 674563612.6362,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "ml",
+              "tagColor": "sky",
+              "note": "Paper cup LCA_Low Emissions"
+            },
+            {
+              "id": "nrel-cd7fcea7-4b1",
+              "uuid": "cd7fcea7-4b13-36ad-be07-e6fa09cb680b",
+              "name": "Deposit containers, at collection",
+              "ef": 0.0613,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5621: Waste Collection"
+            },
+            {
+              "id": "nrel-fadc1941-94c",
+              "uuid": "fadc1941-94ca-3a5d-aea9-429cd0d76a08",
+              "name": "Deposit containers, at collection, California Refund Value, CRV",
+              "ef": 0.221,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5621: Waste Collection"
+            },
+            {
+              "id": "nrel-6986d506-b36",
+              "uuid": "6986d506-b365-456c-8111-276972f6b5a4",
+              "name": "Glass fiber, reinforced polymer; fine ground; from wind turbine; at site",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5621: Waste Collection"
+            },
+            {
+              "id": "nrel-0cba346a-49b",
+              "uuid": "0cba346a-49b7-4012-bc20-a88c7a7a0664",
+              "name": "Landfilling, glass fiber, reinforced polymer",
+              "ef": 0.0,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5622: Waste Treatment and Disposal"
+            },
+            {
+              "id": "nrel-d4647fd6-57b",
+              "uuid": "d4647fd6-57bf-3557-b3fe-be8dbc0eb6da",
+              "name": "Mixed recyclables, at collection, commercial",
+              "ef": 0.2207,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5621: Waste Collection"
+            },
+            {
+              "id": "nrel-5eff00a9-58c",
+              "uuid": "5eff00a9-58ca-322a-b951-07c86d7fd9fa",
+              "name": "Mixed recyclables, at collection, curbside, volume basis",
+              "ef": 0.3127,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "m3",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5621: Waste Collection"
+            },
+            {
+              "id": "nrel-97779324-2f8",
+              "uuid": "97779324-2f80-3950-a8e0-4b2bd32f951f",
+              "name": "Mixed recyclables, at collection, curbside, weight basis",
+              "ef": 0.1528,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5621: Waste Collection"
+            },
+            {
+              "id": "nrel-d04ff0ad-553",
+              "uuid": "d04ff0ad-5535-353e-aabc-27b89137bc92",
+              "name": "Mixed recyclables, at collection, dropoff center",
+              "ef": 0.3971,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5621: Waste Collection"
+            },
+            {
+              "id": "nrel-e93ae1c1-845",
+              "uuid": "e93ae1c1-8454-328d-aef7-3698311ae06a",
+              "name": "Mixed recyclables, recovered for material recycling facility (MRF)",
+              "ef": 0.2002,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5629: Remediation and Other Waste Management Services"
+            },
+            {
+              "id": "nrel-b5c35450-2b2",
+              "uuid": "b5c35450-2b29-3f72-b6bf-1836a9d55100",
+              "name": "Mixed recyclables, sorted, at material recycling facility (MRF)",
+              "ef": 0.2609,
+              "source": "NREL US LCI / TRACI 2.1",
+              "tag": "kg",
+              "tagColor": "sky",
+              "note": "56: Administrative and Support and Waste Management and Remediation Services/5629: Remediation and Other Waste Management Services"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
